@@ -1,0 +1,13 @@
+# Node / build artifacts (the app lives in filter-builder/)
+filter-builder/node_modules/
+filter-builder/dist/
+**/.tmp/
+*.local
+.DS_Store
+Thumbs.db
+
+# Claude Code local config
+.claude/
+
+# TypeScript incremental build cache
+*.tsbuildinfo

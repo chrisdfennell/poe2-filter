@@ -1,0 +1,336 @@
+#===============================================================================
+# PoE2 Item Filter — All-Purpose, Semi-Strict
+#===============================================================================
+# Style:      All-purpose (auto-tiers by AreaLevel), Semi-strict, all bases shown
+# Install:    Copy this file to  Documents\My Games\Path of Exile 2\
+#             then select it in-game: Options > Game > Item Filter
+# How it works:
+#   - PoE2 filters are FIRST-MATCH-WINS, top to bottom.
+#   - The most valuable / specific rules are placed first.
+#   - AreaLevel is used so the SAME file is generous while leveling (AreaLevel
+#     <= 64, i.e. the campaign) and tightens up in the endgame (AreaLevel >= 65).
+#
+# Colour legend (R G B A):
+#   Currency text = orange/gold   Rare = yellow   Magic = blue   Normal = grey
+# Tweak freely — every section is labelled so you can find and adjust it.
+#===============================================================================
+
+
+#===============================================================================
+# [1] TOP-TIER CURRENCY  —  drop-everything-and-look highlights
+#===============================================================================
+
+Show # Mirror of Kalandra (jackpot)
+    Class "Currency"
+    BaseType "Mirror of Kalandra" "Mirror Shard"
+    SetFontSize 45
+    SetTextColor 255 0 0 255
+    SetBorderColor 255 0 0 255
+    SetBackgroundColor 255 255 255 255
+    PlayAlertSound 6 300
+    PlayEffect Red
+    MinimapIcon 0 Red Star
+
+Show # Top currency: Divine, Perfect Jeweller's, Orb of Annulment
+    Class "Currency"
+    BaseType "Divine Orb" "Perfect Jeweller's Orb" "Orb of Annulment"
+    SetFontSize 45
+    SetTextColor 255 255 255 255
+    SetBorderColor 255 200 60 255
+    SetBackgroundColor 120 50 0 255
+    PlayAlertSound 1 300
+    PlayEffect Yellow
+    MinimapIcon 0 Yellow Star
+
+
+#===============================================================================
+# [2] HIGH-VALUE CURRENCY
+#===============================================================================
+
+Show # Exalted, Chaos, Vaal, Regal, Greater Jeweller's, Chance
+    Class "Currency"
+    BaseType "Exalted Orb" "Chaos Orb" "Vaal Orb" "Regal Orb" "Orb of Chance" "Greater Jeweller's Orb" "Gemcutter's Prism" "Fracturing Orb"
+    SetFontSize 40
+    SetTextColor 255 255 255 255
+    SetBorderColor 255 170 60 255
+    SetBackgroundColor 90 35 0 255
+    PlayAlertSound 2 250
+    PlayEffect Orange
+    MinimapIcon 1 Orange Diamond
+
+
+#===============================================================================
+# [3] MID-VALUE CURRENCY
+#===============================================================================
+
+Show # Alchemy, Annulment shards, Lesser Jeweller's, Artificer's, Vaal/Regal shards etc.
+    Class "Currency"
+    BaseType "Orb of Alchemy" "Lesser Jeweller's Orb" "Artificer's Orb" "Glassblower's Bauble" "Orb of Augmentation" "Regal Shard" "Chaos Shard"
+    SetFontSize 38
+    SetTextColor 255 220 150 255
+    SetBorderColor 200 140 60 255
+    SetBackgroundColor 50 25 10 255
+    PlayAlertSound 3 200
+    PlayEffect Orange
+    MinimapIcon 1 Orange Circle
+
+
+#===============================================================================
+# [4] BASIC / CRAFTING CURRENCY  —  always shown, smaller
+#===============================================================================
+
+Show # Transmute, Aug, Whetstone, Scrap, Etcher, Wisdom, Bauble, shards
+    Class "Currency"
+    BaseType "Orb of Transmutation" "Blacksmith's Whetstone" "Armourer's Scrap" "Arcanist's Etcher" "Scroll of Wisdom" "Transmutation Shard" "Wisdom Shard"
+    SetFontSize 32
+    SetTextColor 255 215 170 255
+    SetBorderColor 120 90 60 255
+    PlayAlertSound 12 120
+    MinimapIcon 2 Orange Circle
+
+Show # Any other currency not matched above (future-proof catch-all)
+    Class "Currency"
+    SetFontSize 36
+    SetTextColor 255 220 150 255
+    SetBorderColor 200 140 60 255
+    PlayAlertSound 3 180
+    PlayEffect Orange
+    MinimapIcon 1 Orange Circle
+
+
+#===============================================================================
+# [5] WAYSTONES (Maps)  —  tiered by WaystoneTier
+#===============================================================================
+
+Show # High-tier waystones (T11+)
+    Class "Waystones"
+    WaystoneTier >= 11
+    SetFontSize 40
+    SetTextColor 255 255 255 255
+    SetBorderColor 220 100 220 255
+    SetBackgroundColor 60 0 60 255
+    PlayAlertSound 4 200
+    PlayEffect Purple
+    MinimapIcon 0 Purple Square
+
+Show # Mid-tier waystones (T6-10)
+    Class "Waystones"
+    WaystoneTier >= 6
+    SetFontSize 38
+    SetTextColor 255 220 255 255
+    SetBorderColor 200 100 200 255
+    SetBackgroundColor 40 0 40 255
+    PlayAlertSound 4 160
+    PlayEffect Purple
+    MinimapIcon 1 Purple Square
+
+Show # Low-tier waystones (T1-5)
+    Class "Waystones"
+    SetFontSize 34
+    SetTextColor 230 200 230 255
+    SetBorderColor 150 80 150 255
+    PlayEffect Purple
+    MinimapIcon 2 Purple Square
+
+
+#===============================================================================
+# [6] UNCUT GEMS  —  Skill / Support / Spirit
+#===============================================================================
+
+Show # Uncut Spirit Gems (rarer / valuable)
+    BaseType "Uncut Spirit Gem"
+    SetFontSize 40
+    SetTextColor 255 255 255 255
+    SetBorderColor 30 200 180 255
+    SetBackgroundColor 0 60 55 255
+    PlayAlertSound 5 220
+    PlayEffect Cyan
+    MinimapIcon 0 Cyan Hexagon
+
+Show # Uncut Skill & Support Gems
+    BaseType "Uncut Skill Gem" "Uncut Support Gem"
+    SetFontSize 38
+    SetTextColor 220 255 250 255
+    SetBorderColor 30 180 160 255
+    SetBackgroundColor 0 45 40 255
+    PlayAlertSound 5 180
+    PlayEffect Cyan
+    MinimapIcon 1 Cyan Hexagon
+
+
+#===============================================================================
+# [7] SOCKETABLES  —  Runes & Soul Cores
+#===============================================================================
+
+Show # Runes and Soul Cores
+    Class "Socketable"
+    SetFontSize 38
+    SetTextColor 255 255 255 255
+    SetBorderColor 200 200 255 255
+    SetBackgroundColor 30 30 70 255
+    PlayAlertSound 9 180
+    PlayEffect Blue
+    MinimapIcon 1 Blue Triangle
+
+
+#===============================================================================
+# [8] ENDGAME SPECIALS  —  Tablets, Relics, Trial keys, Omens
+#===============================================================================
+
+Show # Precursor Tablets (Atlas), Relics, Trial keys, Omens
+    Class "Tablet" "Relic" "Trial Coins" "Inscribed Ultimatum" "Omen"
+    SetFontSize 40
+    SetTextColor 255 255 255 255
+    SetBorderColor 255 120 40 255
+    SetBackgroundColor 70 30 0 255
+    PlayAlertSound 7 220
+    PlayEffect Orange
+    MinimapIcon 0 Orange Kite
+
+
+#===============================================================================
+# [9] JEWELS  —  always shown
+#===============================================================================
+
+Show # Jewels (any rarity)
+    Class "Jewels"
+    SetFontSize 38
+    SetTextColor 255 255 255 255
+    SetBorderColor 220 60 60 255
+    SetBackgroundColor 50 0 0 255
+    PlayAlertSound 8 160
+    PlayEffect Red
+    MinimapIcon 1 Red Diamond
+
+
+#===============================================================================
+# [10] CHARMS  —  flask-slot charms
+#===============================================================================
+
+Show # Charms (any rarity)
+    Class "Charms"
+    SetFontSize 34
+    SetTextColor 220 255 220 255
+    SetBorderColor 100 200 100 255
+    PlayEffect Green
+    MinimapIcon 2 Green Moon
+
+
+#===============================================================================
+# [11] FLASKS  —  Life & Mana
+#===============================================================================
+
+Show # Quality flasks stand out
+    Class "Life Flasks" "Mana Flasks"
+    Quality >= 1
+    SetFontSize 34
+    SetTextColor 200 255 255 255
+    SetBorderColor 80 160 160 255
+    MinimapIcon 2 Cyan Raindrop
+
+Show # Magic/Normal flasks while leveling (campaign only)
+    Class "Life Flasks" "Mana Flasks"
+    AreaLevel <= 64
+    SetFontSize 32
+    SetTextColor 200 230 230 255
+
+Hide # Plain flasks clutter in the endgame
+    Class "Life Flasks" "Mana Flasks"
+    AreaLevel >= 65
+
+
+#===============================================================================
+# [12] RARE JEWELLERY  —  rings / amulets / belts, always shown
+#===============================================================================
+
+Show # Rare jewellery — high value slots, always relevant for crafting/selling
+    Rarity Rare
+    Class "Rings" "Amulets" "Belts"
+    SetFontSize 36
+    SetTextColor 255 255 100 255
+    SetBorderColor 255 230 100 255
+    SetBackgroundColor 45 40 0 255
+    PlayAlertSound 2 150
+    PlayEffect Yellow
+    MinimapIcon 1 Yellow Circle
+
+Show # Magic jewellery (can roll useful, keep visible but quieter)
+    Rarity Magic
+    Class "Rings" "Amulets" "Belts"
+    SetFontSize 32
+    SetTextColor 150 200 255 255
+    SetBorderColor 90 130 200 255
+
+
+#===============================================================================
+# [13] RARE ARMOUR & WEAPONS
+#===============================================================================
+
+Show # High item-level rares (ilvl 75+) — best bases for crafting
+    Rarity Rare
+    ItemLevel >= 75
+    SetFontSize 36
+    SetTextColor 255 255 120 255
+    SetBorderColor 255 220 80 255
+    SetBackgroundColor 40 35 0 255
+    PlayAlertSound 2 140
+    PlayEffect Yellow
+    MinimapIcon 1 Yellow Diamond
+
+Show # Mid item-level rares (ilvl 60-74)
+    Rarity Rare
+    ItemLevel >= 60
+    SetFontSize 34
+    SetTextColor 255 255 150 255
+    SetBorderColor 200 180 80 255
+    MinimapIcon 2 Yellow Diamond
+
+Show # Remaining rares while leveling (campaign — upgrades matter)
+    Rarity Rare
+    AreaLevel <= 64
+    SetFontSize 32
+    SetTextColor 255 255 170 255
+
+Hide # Low-ilvl rares are vendor fodder in the endgame
+    Rarity Rare
+    AreaLevel >= 65
+
+
+#===============================================================================
+# [14] MAGIC & NORMAL GEAR  —  auto-tiered by AreaLevel
+#===============================================================================
+# Campaign (AreaLevel <= 64): keep them — they're real upgrades while leveling.
+# Endgame  (AreaLevel >= 65): hide the clutter.
+
+Show # Magic gear while leveling
+    Rarity Magic
+    AreaLevel <= 64
+    SetFontSize 30
+    SetTextColor 140 140 255 255
+    SetBorderColor 70 70 160 255
+
+Show # Normal (white) gear while leveling
+    Rarity Normal
+    AreaLevel <= 64
+    SetFontSize 28
+    SetTextColor 200 200 200 255
+
+Hide # Magic gear clutter in the endgame
+    Rarity Magic
+    AreaLevel >= 65
+
+Hide # Normal gear clutter in the endgame
+    Rarity Normal
+    AreaLevel >= 65
+
+
+#===============================================================================
+# [15] CATCH-ALL  —  anything not matched above stays visible, small
+#===============================================================================
+# Safety net so nothing valuable is ever silently hidden. If you see an item
+# with this plain grey style, add a dedicated rule for it above.
+
+Show
+    SetFontSize 30
+    SetTextColor 180 180 180 255
+    SetBorderColor 60 60 60 255
