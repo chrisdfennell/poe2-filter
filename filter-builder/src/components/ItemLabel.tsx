@@ -22,10 +22,20 @@ const shapeGlyph: Record<string, string> = {
   Cross: '✚', Moon: '☾', Raindrop: '💧', Kite: '◇', Pentagon: '⬠', UpsideDownHouse: '⌂',
 }
 
-export function ItemLabel({ rule, sample }: { rule: Rule; sample?: string }) {
+export function ItemLabel({
+  rule,
+  sample,
+  selected,
+  scale = 0.55,
+}: {
+  rule: Rule
+  sample?: string
+  selected?: boolean
+  scale?: number
+}) {
   const s = rule.style
   // Scale the in-game 18-45 font range down to something sensible in the UI.
-  const fontPx = Math.round(s.fontSize * 0.55)
+  const fontPx = Math.round(s.fontSize * scale)
   const name = sample ?? rule.name
 
   return (
@@ -37,6 +47,7 @@ export function ItemLabel({ rule, sample }: { rule: Rule; sample?: string }) {
           borderColor: rgbaToCss(s.borderColor),
           background: rgbaToCss(s.backgroundColor),
           fontSize: fontPx,
+          boxShadow: selected ? '0 0 0 2px var(--gold-bright), 0 0 14px rgba(242,221,156,0.4)' : undefined,
         }}
       >
         {s.minimapIcon && (

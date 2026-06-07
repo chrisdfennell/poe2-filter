@@ -3,6 +3,8 @@ import { FILTER_COLORS, ICON_SHAPES, STRICTNESS_LEVELS } from '../types'
 import type { Rarity } from '../types'
 import { ColorRow, OptNumber, TagList } from './inputs'
 import { ITEM_CLASSES, BASE_TYPES } from '../data/basetypes'
+import { ItemLabel } from './ItemLabel'
+import { effectiveAction } from '../filter/generate'
 
 const RARITIES: Rarity[] = ['Normal', 'Magic', 'Rare', 'Unique']
 
@@ -22,12 +24,11 @@ export function RuleEditor() {
   if (!rule) {
     return (
       <div className="col editor">
-        <div className="editor-inner">
-          <p style={{ color: 'var(--muted)' }}>Select a rule from the left to edit it.</p>
-        </div>
+        <div className="editor-empty">Select a rule on the left to recolour and restyle it.</div>
       </div>
     )
   }
+  const isHidden = effectiveAction(rule, filter.strictness) === 'Hide'
 
   const c = rule.conditions
   const s = rule.style
@@ -41,13 +42,24 @@ export function RuleEditor() {
   return (
     <div className="col editor">
       <div className="editor-inner">
-        <div className="field">
+        <div className="rule-title-row">
           <input
             type="text"
-            style={{ fontSize: 18, width: '100%', color: 'var(--gold-bright)' }}
             value={rule.name}
             onChange={(e) => updateRule(rule.id, { name: e.target.value })}
+            title="Rule name (just a label for you)"
           />
+        </div>
+
+        {/* live preview of THIS rule, right where you edit it */}
+        <div className="inline-preview">
+          {isHidden ? (
+            <span className="preview-hidden">
+              <b>Hidden</b> at current strictness — this item won’t appear on the ground.
+            </span>
+          ) : (
+            <ItemLabel rule={rule} />
+          )}
         </div>
 
         <div className="row">
@@ -63,7 +75,7 @@ export function RuleEditor() {
           </label>
 
           <label className="inline">
-            <span style={{ color: 'var(--muted)', fontSize: 12 }}>Hidden from strictness</span>
+            <span style={{ color: 'var(--muted)', fontSize: 12 }}>Auto-hide when strictness ≥</span>
             <select
               value={rule.hiddenFromStrictness ?? ''}
               onChange={(e) =>
@@ -72,22 +84,24 @@ export function RuleEditor() {
                 })
               }
             >
-              <option value="">Never (always shown)</option>
+              <option value="">Never — always show</option>
               {STRICTNESS_LEVELS.map((lvl, i) => (
                 <option key={i} value={i}>
-                  {i}+ ({lvl})
+                  {lvl} and stricter
                 </option>
               ))}
             </select>
           </label>
         </div>
         <p className="hint">
-          “Hidden from strictness” auto-converts this rule to <b>Hide</b> once the global
-          strictness slider reaches that level — this is how one filter serves leveling and endgame.
+          Set <b>Auto-hide</b> so this rule turns into <b>Hide</b> once you raise the strictness to that
+          level — that’s how a single filter can suit both leveling and the endgame.
         </p>
 
         {/* -------- Conditions -------- */}
-        <div className="section-title">Conditions</div>
+        <div className="section-title">
+          <span className="si">🎯</span> Match — which items
+        </div>
 
         <div className="field">
           <label>Rarity</label>
@@ -175,7 +189,9 @@ export function RuleEditor() {
         </div>
 
         {/* -------- Appearance -------- */}
-        <div className="section-title">Appearance</div>
+        <div className="section-title">
+          <span className="si">🎨</span> Style — how it looks
+        </div>
 
         <ColorRow label="Text" value={s.textColor} onChange={(v) => updateStyle(rule.id, { textColor: v })} />
         <ColorRow label="Border" value={s.borderColor} onChange={(v) => updateStyle(rule.id, { borderColor: v })} />
